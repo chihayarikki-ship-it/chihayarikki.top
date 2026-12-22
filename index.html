@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>千早小记 · 词序学习纯离线英日词汇与语法工具</title>
+  <meta name="description" content="千早小记是「词序学习」个人开发者作品站：纯离线零联网、无广告的英语与日语词汇及语法学习工具，内置 31,990 词条与 FSRS-4.5 科学间隔记忆，覆盖 HarmonyOS 与 Android。" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="brand-link" href="/">
+        <img class="brand-icon" src="/assets/icon-512.png" alt="词序学习图标" width="34" height="34" />
+        <span data-site-name>千早小记</span>
+        <span class="brand-tag">词序学习</span>
+      </a>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="主导航">
+          <a href="#showcase">实机界面</a>
+          <a href="#features">核心特性</a>
+          <a href="#platforms">双端版本</a>
+          <a href="/privacy">隐私政策</a>
+        </nav>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换浅色或深色主题" title="切换浅色 / 深色主题">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal in">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot"></span>
+            纯离线单机 · 零联网权限 · 零广告追踪
+          </div>
+          <h1>安静背词与语法练习，<br /><span class="accent">把注意力还给学习本身</span></h1>
+          <p class="hero-lead">
+            「词序学习」是一款克制而专注的英语、日语离线学习工具。内置 31,990 条精选词库、离线词汇发音与 624 道英日语法专项题，以 FSRS-4.5 间隔重复算法安排每一次复习——无需账号登录，断网亦可随时打开。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#platforms">获取双端版本</a>
+            <a class="btn btn-ghost" href="#showcase">查看高清界面</a>
+          </div>
+          <div class="hero-meta-bar">
+            <span class="hero-meta-item"><strong>31,990</strong> 离线词条</span>
+            <span class="hero-meta-item"><strong>624</strong> 英日语法题</span>
+            <span class="hero-meta-item"><strong>0 KB</strong> 数据上传</span>
+            <span class="hero-meta-item">包名 <code>com.bubble.lingo.study</code></span>
+          </div>
+        </div>
+
+        <!-- Interactive FSRS Flashcard Demo -->
+        <div class="device-stage reveal in">
+          <div class="device-halo" aria-hidden="true"></div>
+          <div class="phone-frame" aria-label="词序学习交互预览">
+            <div class="phone-screen">
+              <div class="phone-topbar">
+                <div class="phone-app-id">
+                  <img src="/assets/icon-512.png" alt="词序学习" width="24" height="24" />
+                  <span>今日复习</span>
+                </div>
+                <div class="lang-switch" role="tablist" aria-label="切换语言示例">
+                  <button class="lang-btn active" type="button" data-lang="ja">日语 JLPT</button>
+                  <button class="lang-btn" type="button" data-lang="en">英语词书</button>
+                </div>
+              </div>
+
+              <div class="phone-progress">
+                <div class="progress-track">
+                  <div class="progress-fill" id="demo-progress" style="width: 33%;"></div>
+                </div>
+                <span id="demo-counter">1 / 3</span>
+              </div>
+
+              <div class="flashcard" id="demo-card">
+                <div>
+                  <div class="card-meta-row">
+                    <span class="word-tag" id="demo-tag">JLPT N4 · 形容动词</span>
+                    <span class="word-hint" id="demo-book">FSRS-4.5 调度</span>
+                  </div>
+                  <p class="word-head" id="demo-head">静か</p>
+                  <p class="word-phone" id="demo-phone">しずか [1]</p>
+                  <div class="meaning-box hidden" id="demo-meaning">
+                    <p class="meaning-zh" id="demo-zh">安静的，宁静的</p>
+                    <p class="meaning-eg" id="demo-eg">朝（あさ）の図書館（としょかん）はとても静かです。</p>
+                  </div>
+                </div>
+
+                <div>
+                  <button class="reveal-btn" id="demo-reveal" type="button">点击查看释义与例句</button>
+                  <div class="fsrs-row hidden" id="demo-fsrs">
+                    <button class="fsrs-btn bad" type="button" data-rate="again"><strong>忘记</strong><span>10 分钟</span></button>
+                    <button class="fsrs-btn warm" type="button" data-rate="hard"><strong>模糊</strong><span>2 天</span></button>
+                    <button class="fsrs-btn good" type="button" data-rate="good"><strong>记得</strong><span>6 天</span></button>
+                    <button class="fsrs-btn" type="button" data-rate="easy"><strong>轻松</strong><span>15 天</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phone-caption" id="demo-toast">点一点卡片，亲自体验 FSRS 复习节奏</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Theater Showcase -->
+    <section class="section reveal" id="showcase">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">INTERFACE SHOWCASE</div>
+            <h2>每一页都克制、清晰、护眼</h2>
+            <p class="section-desc">暖和纸配色搭配莫兰迪抹茶主色，严格遵守无障碍对比度与原生系统动效规范。</p>
+          </div>
+        </div>
+
+        <div class="showcase-shell">
+          <div class="showcase-tabs" role="tablist" aria-label="实机界面切换">
+            <button class="showcase-tab active" type="button" data-slide="0">科学记忆背词</button>
+            <button class="showcase-tab" type="button" data-slide="1">英日语法刷题</button>
+            <button class="showcase-tab" type="button" data-slide="2">词书进度联动</button>
+            <button class="showcase-tab" type="button" data-slide="3">离线原生发音</button>
+            <button class="showcase-tab" type="button" data-slide="4">零联网深浅双色</button>
+          </div>
+          <div class="showcase-viewport" id="showcase-viewport" title="点击放大查看高清原图">
+            <img id="showcase-img" src="/assets/poster-01.png" alt="科学记忆曲线背词界面预览" />
+          </div>
+          <div class="showcase-bar">
+            <span class="showcase-caption" id="showcase-caption">FSRS-4.5 科学记忆曲线背词 · 动态安排新词、复习词与错词巩固</span>
+            <span class="showcase-zoom-hint">点击画面可放大至全屏查看</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Features -->
+    <section class="section reveal" id="features">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">CRAFTED FOR FOCUS</div>
+            <h2>少即是多，把每一项核心工具打磨到位</h2>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card span-7">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+              </div>
+              <h3>FSRS-4.5 科学间隔重复算法</h3>
+              <p>告别机械死记硬背。根据你对每个单词的真实回忆熟练度，动态预测最佳遗忘临界点并推算下一次复习间隔，用更少的复习次数达成更稳固的长期记忆。</p>
+            </div>
+            <div class="curve-wrap" aria-hidden="true">
+              <svg viewBox="0 0 420 76" fill="none">
+                <path d="M8 62 C 58 14, 98 16, 146 44 C 194 12, 246 14, 294 30 C 338 14, 378 14, 412 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="color: var(--brand);"/>
+                <circle cx="8" cy="62" r="4" fill="currentColor" style="color: var(--brand);"/>
+                <circle cx="146" cy="44" r="4" fill="currentColor" style="color: var(--brand);"/>
+                <circle cx="294" cy="30" r="4" fill="currentColor" style="color: var(--brand);"/>
+                <circle cx="412" cy="18" r="4" fill="currentColor" style="color: var(--brand);"/>
+              </svg>
+              <div class="curve-labels">
+                <span>首次学习</span>
+                <span>第 2 天复习</span>
+                <span>第 7 天巩固</span>
+                <span>长期记忆稳定</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card span-5">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <h3>彻底零联网，绝无广告</h3>
+              <p>从底层权限清单中直接移除 <code>INTERNET</code> 权限。不收集手机号、不弹窗推送、不集成任何第三方统计或广告 SDK，你的全部进度只留在本机应用私有目录中。</p>
+            </div>
+            <div class="bento-stat-strip">
+              <span class="stat-pill">0 联网权限</span>
+              <span class="stat-pill">0 第三方 SDK</span>
+              <span class="stat-pill">免登录即用</span>
+            </div>
+          </article>
+
+          <article class="bento-card span-4">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <h3>31,990 词双语全内置</h3>
+              <p>涵盖英语四六级、考研、雅思托福 21,838 词，以及日语 JLPT N1–N5 10,152 词（附 9,938 条假名声调标注与动词/形容词活用参考）。</p>
+            </div>
+          </article>
+
+          <article class="bento-card span-4">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </div>
+              <h3>624 道语法与离线精读</h3>
+              <p>不只是背孤立词条——配套英日系统语法专项刷题、逐项解析、听音辨词、拼写巩固与离线随身听，让词汇真正落到句法里。</p>
+            </div>
+          </article>
+
+          <article class="bento-card span-4">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+              </div>
+              <h3>双端本地存档互通</h3>
+              <p>无需云端账号也能换机迁移。采用统一 JSON 离线导出格式，生词夹、记忆参数与每日打卡统计可在 Android 与 HarmonyOS 间自由流转。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platforms -->
+    <section class="section reveal" id="platforms">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">NATIVE APPS</div>
+            <h2>双端原生构建，体验一脉相承</h2>
+            <p class="section-desc">两个平台均由原生技术栈独立编写，共享同一份校验词典数据库与跨平台备份规范。</p>
+          </div>
+        </div>
+
+        <div class="platform-grid">
+          <article class="platform-card">
+            <div>
+              <div class="platform-head">
+                <h3>HarmonyOS 原生版</h3>
+                <span class="ver-badge" data-hos-version>v1.2.6</span>
+              </div>
+              <ul class="check-list">
+                <li>基于 ArkTS Stage 模型原生开发，支持桌面服务卡片与系统浅深色自动跟随</li>
+                <li>仅使用基础震动权限（<code>ohos.permission.VIBRATE</code>），无任何网络权限</li>
+                <li>前往 <strong>华为应用市场</strong> 搜索「<strong>词序学习</strong>」获取官方签名版</li>
+              </ul>
+            </div>
+            <div class="platform-foot">
+              <a href="/privacy-harmonyos">HarmonyOS 隐私政策 ›</a>
+              <a href="/terms">用户服务协议 ›</a>
+            </div>
+          </article>
+
+          <article class="platform-card">
+            <div>
+              <div class="platform-head">
+                <h3>Android 原生版</h3>
+                <span class="ver-badge" data-android-version>v0.19.3</span>
+              </div>
+              <ul class="check-list">
+                <li>基于 Kotlin 原生开发，支持桌面学习小组件、可选本地每日提醒与本地文件导出</li>
+                <li>零 <code>INTERNET</code> 权限，提醒权限仅在用户主动开启开关后按需申请</li>
+                <li>前往 <strong>vivo 应用商店</strong> 等官方安卓渠道搜索「<strong>词序学习</strong>」获取</li>
+              </ul>
+            </div>
+            <div class="platform-foot">
+              <a href="/privacy">Android 隐私政策 ›</a>
+              <a href="/terms">用户服务协议 ›</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dev Notes -->
+    <section class="section reveal" id="notes">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">DEVELOPER NOTES</div>
+            <h2>千早小记 · 开发随笔</h2>
+          </div>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card">
+            <div class="note-meta">2026-12 · 离线架构与克制设计</div>
+            <h3>为什么选择「零联网」作为第一原则</h3>
+            <p>学习工具最宝贵的是打开瞬间的安静感。把词库、发音、语法题库和 FSRS 调度全部打包在本地，不仅换来翻卡零延迟和地铁断网可用，也让「绝不收集隐私」变成系统层面可验证的事实。</p>
+          </article>
+          <article class="note-card">
+            <div class="note-meta">2026-11 · 跨端一致与自动化质检</div>
+            <h3>用 17 道自动化门禁守护双端体验</h3>
+            <p>为了不让 Android 与 HarmonyOS 越跑越偏，项目建立了覆盖词库完整性（31,990 条零空值）、对比度、点击热区、隐私撤回机制与跨端备份字段的自动化质检脚本，确保每一次发版都经得起推敲。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="高清大图预览">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="/assets/icon-512.png" alt="千早小记" width="26" height="26" />
+          <span><strong data-site-name>千早小记</strong> · 个人非经营性学习工具与开发笔记站</span>
+        </div>
+        <div class="footer-links">
+          <a href="/privacy">Android 隐私政策</a>
+          <a href="/privacy-harmonyos">HarmonyOS 隐私政策</a>
+          <a href="/terms">用户服务协议</a>
+          <a href="mailto:chihayarikki@gmail.com">chihayarikki@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-filing">
+        <span>© 2026 chihayarikki.top</span>
+        <!-- FILING_START -->
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" data-web-icp>粤ICP备2026197931号-1</a>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" data-android-icp>Android 备案：粤ICP备2026197931号-2A</a>
+        <!-- FILING_END -->
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Theme switcher
+      var root = document.documentElement;
+      var saved = localStorage.getItem('cixu-theme');
+      if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      var tbtn = document.getElementById('theme-toggle');
+      if (tbtn) {
+        tbtn.addEventListener('click', function () {
+          var cur = root.getAttribute('data-theme');
+          var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var next = cur ? (cur === 'dark' ? 'light' : 'dark') : (sysDark ? 'light' : 'dark');
+          root.setAttribute('data-theme', next);
+          localStorage.setItem('cixu-theme', next);
+        });
+      }
+
+      // 2. Scroll reveal
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(function (el) {
+          if (!el.classList.contains('in')) io.observe(el);
+        });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('in'); });
+      }
+
+      // 3. Interactive FSRS Flashcard Demo
+      var decks = {
+        ja: [
+          { tag: 'JLPT N4 · 形容动词', head: '静か', phone: 'しずか [1]', zh: '安静的，宁静的', eg: '朝の図書館はとても静かです。' },
+          { tag: 'JLPT N3 · 名词', head: '木漏れ日', phone: 'こもれび [0]', zh: '透过树叶缝隙洒下的阳光', eg: '公園のベンチで木漏れ日を浴びながら本を読む。' },
+          { tag: 'JLPT N2 · 动词', head: '積み重ねる', phone: 'つみかさねる [5]', zh: '日积月累，不断积累', eg: '毎日の小さな努力を積み重ねることが大切だ。' }
+        ],
+        en: [
+          { tag: 'CEFR B2 · Adjective', head: 'ephemeral', phone: '/ɪˈfem.ər.əl/', zh: '短暂的，转瞬即逝的', eg: 'Fame in the digital age is often ephemeral.' },
+          { tag: 'CEFR C1 · Noun', head: 'serendipity', phone: '/ˌser.ənˈdɪp.ə.ti/', zh: '意外发现珍奇事物的机缘', eg: 'Finding this quiet bookshop was pure serendipity.' },
+          { tag: 'CEFR B2 · Verb', head: 'cultivate', phone: '/ˈkʌl.tɪ.veɪt/', zh: '培养，养成（习惯或品格）', eg: 'A calm routine helps cultivate long-term focus.' }
+        ]
+      };
+      var lang = 'ja';
+      var idx = 0;
+      var cardEl = document.getElementById('demo-card');
+      var tagEl = document.getElementById('demo-tag');
+      var headEl = document.getElementById('demo-head');
+      var phoneEl = document.getElementById('demo-phone');
+      var meaningEl = document.getElementById('demo-meaning');
+      var zhEl = document.getElementById('demo-zh');
+      var egEl = document.getElementById('demo-eg');
+      var revealBtn = document.getElementById('demo-reveal');
+      var fsrsRow = document.getElementById('demo-fsrs');
+      var progEl = document.getElementById('demo-progress');
+      var cntEl = document.getElementById('demo-counter');
+      var toastEl = document.getElementById('demo-toast');
+
+      function renderCard(msg) {
+        var list = decks[lang];
+        var item = list[idx % list.length];
+        cardEl.classList.add('switching');
+        setTimeout(function () {
+          tagEl.textContent = item.tag;
+          headEl.textContent = item.head;
+          phoneEl.textContent = item.phone;
+          zhEl.textContent = item.zh;
+          egEl.textContent = item.eg;
+          meaningEl.classList.add('hidden');
+          fsrsRow.classList.add('hidden');
+          revealBtn.style.display = 'block';
+          var n = (idx % list.length) + 1;
+          progEl.style.width = Math.round((n / list.length) * 100) + '%';
+          cntEl.textContent = n + ' / ' + list.length;
+          if (msg) toastEl.textContent = msg;
+          cardEl.classList.remove('switching');
+        }, 140);
+      }
+
+      if (revealBtn) {
+        revealBtn.addEventListener('click', function () {
+          meaningEl.classList.remove('hidden');
+          fsrsRow.classList.remove('hidden');
+          revealBtn.style.display = 'none';
+          toastEl.textContent = '根据记忆熟练度打分，FSRS 自动计算下次复习时间';
+        });
+      }
+
+      var rateMsg = {
+        again: '已记入短期强化，10 分钟后再次巩固',
+        hard: '已缩短记忆间隔，2 天后安排复习',
+        good: '已按 FSRS 曲线安排在 6 天后复习',
+        easy: '掌握熟练，15 天后再轻度回顾'
+      };
+      document.querySelectorAll('[data-rate]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var r = btn.getAttribute('data-rate');
+          idx = (idx + 1) % decks[lang].length;
+          renderCard(rateMsg[r] || '');
+        });
+      });
+
+      document.querySelectorAll('[data-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          lang = btn.getAttribute('data-lang');
+          idx = 0;
+          document.querySelectorAll('[data-lang]').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          renderCard(lang === 'ja' ? '已切换至日语 JLPT 词库示例' : '已切换至英语考试词库示例');
+        });
+      });
+
+      // 4. Theater Showcase & Lightbox
+      var slides = [
+        { src: '/assets/poster-01.png', alt: '科学记忆曲线背词界面预览', cap: 'FSRS-4.5 科学记忆曲线背词 · 动态安排新词、复习词与错词巩固' },
+        { src: '/assets/poster-02.png', alt: '英日语法系统刷题界面预览', cap: '英日语法系统刷题 · 624 道专项题目与逐项详细解析' },
+        { src: '/assets/poster-03.png', alt: '词书进度自动联动界面预览', cap: '词书进度自动联动 · 多分组生词夹与错词本统一追踪' },
+        { src: '/assets/poster-04.png', alt: '离线词库原生发音界面预览', cap: '离线词库原生发音 · 断网环境同样随时听读与磨耳朵' },
+        { src: '/assets/poster-05.png', alt: '纯净零联网深浅双色界面预览', cap: '纯净零联网与深浅双色 · 莫兰迪抹茶暖和纸护眼主题' }
+      ];
+      var scImg = document.getElementById('showcase-img');
+      var scCap = document.getElementById('showcase-caption');
+      var scVp = document.getElementById('showcase-viewport');
+      document.querySelectorAll('[data-slide]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var i = parseInt(tab.getAttribute('data-slide'), 10) || 0;
+          var s = slides[i];
+          if (!s) return;
+          document.querySelectorAll('[data-slide]').forEach(function (t) {
+            t.classList.toggle('active', t === tab);
+          });
+          scImg.style.opacity = '0.25';
+          setTimeout(function () {
+            scImg.src = s.src;
+            scImg.alt = s.alt;
+            scCap.textContent = s.cap;
+            scImg.style.opacity = '1';
+          }, 130);
+        });
+      });
+
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightbox-img');
+      if (scVp && lb && lbImg) {
+        scVp.addEventListener('click', function () {
+          lbImg.src = scImg.src;
+          lbImg.alt = scImg.alt;
+          lb.classList.add('open');
+        });
+        lb.addEventListener('click', function () { lb.classList.remove('open'); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') lb.classList.remove('open');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
