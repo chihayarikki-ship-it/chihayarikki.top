@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>词序学习 HarmonyOS · 隐私政策 - 千早小记</title>
-  <meta name="description" content="词序学习 HarmonyOS 版隐私政策：纯离线运行，不申请网络权限，仅按需使用基础震动反馈，不收集任何个人信息。" />
+  <meta name="description" content="词序学习 HarmonyOS 版隐私政策：离线优先、按需联网，仅在主动使用 WebDAV 同步或自备 AI Key 时直连用户指定端点，零广告与统计 SDK。" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="stylesheet" href="/assets/style.css" />
 </head>
@@ -39,28 +39,29 @@
         </div>
 
         <h1>词序学习 · 隐私政策（HarmonyOS）</h1>
-        <p class="doc-meta">应用包名：<code>com.bubble.lingo.study</code> ｜ 适用系统：HarmonyOS ｜ 生效日期：2026 年 11 月 26 日</p>
+        <p class="doc-meta">应用包名：<code>com.bubble.lingo.study</code> ｜ 适用系统：HarmonyOS ｜ 生效日期：2026 年 12 月 27 日</p>
 
-        <p>「词序学习」（以下简称「本应用」）是一款完全离线运行的英语与日语词汇及语法学习工具，由个人开发者维护。本应用坚持最小必要原则处理信息，特向您说明如下：</p>
+        <p>「词序学习」（以下简称「本应用」）是一款坚持「离线优先 · 按需联网」原则的英语与日语词汇及语法学习工具，由个人开发者维护。特向您说明如下：</p>
 
-        <h2>一、我们不收集、不上传任何个人信息</h2>
+        <h2>一、离线核心，按需直连</h2>
         <ul>
-          <li>本应用<strong>不申请网络权限</strong>，不会向任何远程服务器发送您的学习记录、设备标识或输入内容。</li>
-          <li>无需注册登录，不索取手机号、通讯录、短信、位置、相册、相机或麦克风等权限。</li>
-          <li>不嵌入任何第三方统计、广告、推送或行为分析 SDK。</li>
+          <li>全部 31,990 词库、离线发音、FSRS-4.5 算法、日语声调折线、活用特训与统计功能均可<strong>完全断网使用</strong>。</li>
+          <li>本应用<strong>无开发者后端、无账号体系</strong>，不嵌入任何第三方广告、统计、推送或行为分析 SDK。</li>
+          <li>仅在您主动点击「WebDAV 自由云同步」或「AI 私教助手（自备 API Key）」时，应用才会直连您自行填写的服务器端点。</li>
         </ul>
 
         <h2>二、我们使用的系统权限及用途</h2>
         <ul>
-          <li><strong>基础震动权限（<code>ohos.permission.VIBRATE</code>）</strong>：仅在您开启「线性马达触感反馈」时用于在翻卡、评分与答题时触发轻触感反馈；关闭开关或拒绝不影响背词、查词、语法练习等全部核心功能。</li>
+          <li><strong>基础震动权限（<code>ohos.permission.VIBRATE</code>）</strong>：仅在您开启「线性马达触感反馈」时用于在翻卡、评分与答题时触发轻触感反馈；关闭开关或拒绝不影响全部核心学习功能。</li>
+          <li><strong>网络访问（<code>ohos.permission.INTERNET</code>）</strong>：仅在您主动使用 WebDAV 云同步或 BYOK AI 私教功能时触发，未配置或未操作时不发起任何网络请求。</li>
         </ul>
 
-        <h2>三、数据存储位置与安全</h2>
-        <p>您的全部词库、FSRS 记忆间隔、多分组生词夹、错题记录与学习统计均保存在本机应用私有沙箱目录中，完全离线存储。跨平台进度导入/导出采用纯本地剪贴板 JSON 文本，由您自行决定复制与保存位置。</p>
+        <h2>三、数据存储位置与凭据安全</h2>
+        <p>您的全部词库、FSRS 记忆间隔、多分组生词夹、自定义词书、错题记录与学习统计均保存在本机应用私有沙箱目录中。您的 WebDAV 密码与 AI API Key 仅存本机，<strong>绝不会包含在任何导出的 JSON 存档中</strong>。</p>
 
         <h2>四、撤回同意、删除数据与联系我们</h2>
         <ul>
-          <li>您可以在应用内「我的 → 隐私政策（纯离线零联网）」随时查阅本政策并点击「撤回隐私政策同意」。</li>
+          <li>您可以在应用内「我的 → 隐私政策（离线优先 · 按需联网）」随时查阅本政策并点击「撤回隐私政策同意」。</li>
           <li>您可以在「我的 → 清空全部学习进度」一键删除本机全部学习记录；卸载应用也会彻底清除全部本地数据。</li>
           <li>如您对本隐私政策有任何疑问，或在使用中遇到问题与建议，请通过邮箱联系开发者：<a href="mailto:chihayarikki@gmail.com">chihayarikki@gmail.com</a>。</li>
         </ul>

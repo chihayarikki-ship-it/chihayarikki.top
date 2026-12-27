@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>千早小记 · 词序学习纯离线英日词汇与语法工具</title>
-  <meta name="description" content="千早小记是「词序学习」个人开发者作品站：纯离线零联网、无广告的英语与日语词汇及语法学习工具，内置 31,990 词条与 FSRS-4.5 科学间隔记忆，覆盖 HarmonyOS 与 Android。" />
+  <meta name="description" content="千早小记是「词序学习」个人开发者作品站：离线优先、按需联网、无广告的英语与日语词汇及语法学习工具，内置 31,990 词条、FSRS-4.5 算法、日语声调折线、活用特训、自定义词书与可选 WebDAV/BYOK AI，覆盖 HarmonyOS 与 Android。" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
@@ -42,11 +42,11 @@
         <div class="reveal in">
           <div class="hero-eyebrow">
             <span class="eyebrow-dot"></span>
-            纯离线单机 · 零联网权限 · 零广告追踪
+            离线优先 · 按需联网 · 零账号零广告
           </div>
           <h1>安静背词与语法练习，<br /><span class="accent">把注意力还给学习本身</span></h1>
           <p class="hero-lead">
-            「词序学习」是一款克制而专注的英语、日语离线学习工具。内置 31,990 条精选词库、离线词汇发音与 624 道英日语法专项题，以 FSRS-4.5 间隔重复算法安排每一次复习——无需账号登录，断网亦可随时打开。
+            「词序学习」是一款克制而专注的英语、日语学习工具。内置 31,990 条精选词库、离线词汇发音、日语声调折线与活用变形特训、12 周学习热力图与 624 道语法题；全部核心功能断网完整可用，仅在你主动启用 WebDAV 自由云同步或自备 AI Key（BYOK）时按需直连。
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#platforms">获取双端版本</a>
@@ -55,7 +55,7 @@
           <div class="hero-meta-bar">
             <span class="hero-meta-item"><strong>31,990</strong> 离线词条</span>
             <span class="hero-meta-item"><strong>624</strong> 英日语法题</span>
-            <span class="hero-meta-item"><strong>0 KB</strong> 数据上传</span>
+            <span class="hero-meta-item"><strong>0</strong> 开发者后端</span>
             <span class="hero-meta-item">包名 <code>com.bubble.lingo.study</code></span>
           </div>
         </div>
@@ -186,13 +186,13 @@
               <div class="bento-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               </div>
-              <h3>彻底零联网，绝无广告</h3>
-              <p>从底层权限清单中直接移除 <code>INTERNET</code> 权限。不收集手机号、不弹窗推送、不集成任何第三方统计或广告 SDK，你的全部进度只留在本机应用私有目录中。</p>
+              <h3>离线核心，按需直连</h3>
+              <p>全部背词、发音、语法与统计均无需联网即可完整运行。零开发者后台、零账号体系、零第三方广告或统计 SDK；仅在你主动使用 WebDAV 同步或自备 AI Key 时直连目标端点，凭据仅存本机。</p>
             </div>
             <div class="bento-stat-strip">
-              <span class="stat-pill">0 联网权限</span>
+              <span class="stat-pill">离线优先</span>
               <span class="stat-pill">0 第三方 SDK</span>
-              <span class="stat-pill">免登录即用</span>
+              <span class="stat-pill">BYOK / WebDAV</span>
             </div>
           </article>
 
@@ -201,8 +201,8 @@
               <div class="bento-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               </div>
-              <h3>31,990 词双语全内置</h3>
-              <p>涵盖英语四六级、考研、雅思托福 21,838 词，以及日语 JLPT N1–N5 10,152 词（附 9,938 条假名声调标注与动词/形容词活用参考）。</p>
+              <h3>日语声调折线与活用特训</h3>
+              <p>内置 9,938 条日语假名声调高低折线图与 3,854 条精确词性（五段/一段/サ变/い形容词）活用变形特训，配套 12 周热力图、FSRS 掌握分布与 7 天复习负荷预报。</p>
             </div>
           </article>
 
@@ -211,8 +211,8 @@
               <div class="bento-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
               </div>
-              <h3>624 道语法与离线精读</h3>
-              <p>不只是背孤立词条——配套英日系统语法专项刷题、逐项解析、听音辨词、拼写巩固与离线随身听，让词汇真正落到句法里。</p>
+              <h3>闯关路径、守护卡与勋章</h3>
+              <p>蛇形学习路径、离线连胜守护卡（每 7 天获赠 1 张）与 8 枚真实数据驱动的里程碑勋章，配合暖和纸 × 抹茶色打卡分享卡，记录每一段稳步积累。</p>
             </div>
           </article>
 
@@ -221,8 +221,8 @@
               <div class="bento-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
               </div>
-              <h3>双端本地存档互通</h3>
-              <p>无需云端账号也能换机迁移。采用统一 JSON 离线导出格式，生词夹、记忆参数与每日打卡统计可在 Android 与 HarmonyOS 间自由流转。</p>
+              <h3>自定义词书 · WebDAV · AI</h3>
+              <p>支持导入 TXT / CSV / Anki 词表、通过坚果云/Nextcloud WebDAV 或本地 JSON 在双端间自由同步，并可选自备 DeepSeek / OpenAI 兼容 Key 启用 4 模式 AI 私教。</p>
             </div>
           </article>
         </div>
@@ -245,11 +245,11 @@
             <div>
               <div class="platform-head">
                 <h3>HarmonyOS 原生版</h3>
-                <span class="ver-badge" data-hos-version>v1.2.7</span>
+                <span class="ver-badge" data-hos-version>v1.3.0</span>
               </div>
               <ul class="check-list">
                 <li>基于 ArkTS Stage 模型原生开发，支持桌面服务卡片与系统浅深色自动跟随</li>
-                <li>仅使用基础震动权限（<code>ohos.permission.VIBRATE</code>），无任何网络权限</li>
+                <li>离线优先，仅在主动使用 WebDAV 或自备 AI Key 时按需使用网络权限</li>
                 <li>前往 <strong>华为应用市场</strong> 搜索「<strong>词序学习</strong>」获取官方签名版</li>
               </ul>
             </div>
@@ -263,11 +263,11 @@
             <div>
               <div class="platform-head">
                 <h3>Android 原生版</h3>
-                <span class="ver-badge" data-android-version>v0.19.4</span>
+                <span class="ver-badge" data-android-version>v0.20.0</span>
               </div>
               <ul class="check-list">
-                <li>基于 Kotlin 原生开发，支持桌面学习小组件、可选本地每日提醒与本地文件导出</li>
-                <li>零 <code>INTERNET</code> 权限，提醒权限仅在用户主动开启开关后按需申请</li>
+                <li>基于 Kotlin 原生开发，支持桌面学习小组件、可选本地每日提醒与自定义词书导入</li>
+                <li>离线优先，<code>INTERNET</code> 仅在同意隐私并主动触发 WebDAV / BYOK AI 时直连</li>
                 <li>前往 <strong>vivo 应用商店</strong> 等官方安卓渠道搜索「<strong>词序学习</strong>」获取</li>
               </ul>
             </div>
@@ -292,13 +292,13 @@
         <div class="notes-grid">
           <article class="note-card">
             <div class="note-meta">2026-12 · 离线架构与克制设计</div>
-            <h3>为什么选择「零联网」作为第一原则</h3>
-            <p>学习工具最宝贵的是打开瞬间的安静感。把词库、发音、语法题库和 FSRS 调度全部打包在本地，不仅换来翻卡零延迟和地铁断网可用，也让「绝不收集隐私」变成系统层面可验证的事实。</p>
+            <h3>从「纯离线」进化为「离线优先 · 按需联网」</h3>
+            <p>全部 31,990 词库、离线发音、声调折线与活用特训仍完整内置本地；WebDAV 跨端同步与 BYOK AI 私教均为完全可选的直连能力——零开发者服务器、零账号体系，把数据与钥匙真正交还给用户。</p>
           </article>
           <article class="note-card">
-            <div class="note-meta">2026-11 · 跨端一致与自动化质检</div>
-            <h3>用 17 道自动化门禁守护双端体验</h3>
-            <p>为了不让 Android 与 HarmonyOS 越跑越偏，项目建立了覆盖词库完整性（31,990 条零空值）、对比度、点击热区、隐私撤回机制与跨端备份字段的自动化质检脚本，确保每一次发版都经得起推敲。</p>
+            <div class="note-meta">2026-12 · 跨端一致与自动化质检</div>
+            <h3>用 18 道自动化门禁守护双端体验</h3>
+            <p>项目建立了覆盖词库完整性（31,990 条零空值）、对比度、点击热区、隐私闸门、M1–M3 双端能力对齐与跨端备份字段的 18 道自动化质检脚本，确保每一次发版都经得起推敲。</p>
           </article>
         </div>
       </div>
