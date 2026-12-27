@@ -3,8 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>千早小记 · 词序学习纯离线英日词汇与语法工具</title>
-  <meta name="description" content="千早小记是「词序学习」个人开发者作品站：离线优先、按需联网、无广告的英语与日语词汇及语法学习工具，内置 31,990 词条、FSRS-4.5 算法、日语声调折线、活用特训、自定义词书与可选 WebDAV/BYOK AI，覆盖 HarmonyOS 与 Android。" />
+  <title>千早小记 · 词序学习离线优先英日词汇与语法工具（GPL-3.0 开源）</title>
+  <meta name="description" content="千早小记是「词序学习」个人开发者作品站：离线优先、按需联网、无广告免登录的英语与日语学习工具，内置 31,990 词条、FSRS-4.5、日语声调折线、活用特训、744 道语法题（含 N1/C1）、原生 Anki .apkg 导入与 WebDAV/BYOK AI，GPL-3.0 开源。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="千早小记 · 词序学习" />
+  <meta property="og:title" content="词序学习 · 离线优先英日背词与语法工具（开源无广告）" />
+  <meta property="og:description" content="31,990 词条 + 744 道英日语法题（含 N1/C1）+ 日语声调折线 + 原生 Anki .apkg 导入 + WebDAV 同步，支持 Android 与 HarmonyOS。" />
+  <meta property="og:url" content="https://chihayarikki.top/" />
+  <meta property="og:image" content="https://chihayarikki.top/assets/poster-01.png" />
+  <link rel="canonical" href="https://chihayarikki.top/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "词序学习",
+    "operatingSystem": "Android, HarmonyOS",
+    "applicationCategory": "EducationalApplication",
+    "softwareVersion": "0.21.0 / 1.4.0",
+    "url": "https://chihayarikki.top/",
+    "downloadUrl": "https://github.com/chihayarikki-ship-it/cixu-study/releases",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+  }
+  </script>
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
@@ -22,7 +43,8 @@
         <nav class="site-nav" aria-label="主导航">
           <a href="#showcase">实机界面</a>
           <a href="#features">核心特性</a>
-          <a href="#platforms">双端版本</a>
+          <a href="#platforms">下载与开源</a>
+          <a href="/changelog">更新日志</a>
           <a href="/privacy">隐私政策</a>
         </nav>
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换浅色或深色主题" title="切换浅色 / 深色主题">
@@ -46,16 +68,16 @@
           </div>
           <h1>安静背词与语法练习，<br /><span class="accent">把注意力还给学习本身</span></h1>
           <p class="hero-lead">
-            「词序学习」是一款克制而专注的英语、日语学习工具。内置 31,990 条精选词库、离线词汇发音、日语声调折线与活用变形特训、12 周学习热力图与 624 道语法题；全部核心功能断网完整可用，仅在你主动启用 WebDAV 自由云同步或自备 AI Key（BYOK）时按需直连。
+            「词序学习」是一款克制而专注的英语、日语学习工具（<strong>GPL-3.0 开源</strong>）。内置 31,990 条精选词库、离线词汇发音、日语声调折线、活用变形特训、12 周热力图与 <strong>744 道语法题（含 N1 / C1）</strong>；支持原生 <strong>Anki .apkg</strong> 导入、零麦克风权限跟读听写与可选 WebDAV / BYOK AI。
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#platforms">获取双端版本</a>
-            <a class="btn btn-ghost" href="#showcase">查看高清界面</a>
+            <a class="btn btn-primary" href="https://github.com/chihayarikki-ship-it/cixu-study/releases" target="_blank" rel="noopener noreferrer">免费直链下载 APK</a>
+            <a class="btn btn-ghost" href="https://github.com/chihayarikki-ship-it/cixu-study" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a>
           </div>
           <div class="hero-meta-bar">
             <span class="hero-meta-item"><strong>31,990</strong> 离线词条</span>
-            <span class="hero-meta-item"><strong>624</strong> 英日语法题</span>
-            <span class="hero-meta-item"><strong>0</strong> 开发者后端</span>
+            <span class="hero-meta-item"><strong>744</strong> 英日语法题</span>
+            <span class="hero-meta-item"><strong>GPL-3.0</strong> 双端开源</span>
             <span class="hero-meta-item">包名 <code>com.bubble.lingo.study</code></span>
           </div>
         </div>
@@ -245,10 +267,10 @@
             <div>
               <div class="platform-head">
                 <h3>HarmonyOS 原生版</h3>
-                <span class="ver-badge" data-hos-version>v1.3.0</span>
+                <span class="ver-badge" data-hos-version>v1.4.0</span>
               </div>
               <ul class="check-list">
-                <li>基于 ArkTS Stage 模型原生开发，支持桌面服务卡片与系统浅深色自动跟随</li>
+                <li>基于 ArkTS Stage 模型原生开发，动态服务卡片支持真实进度与深浅色自适应</li>
                 <li>离线优先，仅在主动使用 WebDAV 或自备 AI Key 时按需使用网络权限</li>
                 <li>前往 <strong>华为应用市场</strong> 搜索「<strong>词序学习</strong>」获取官方签名版</li>
               </ul>
@@ -263,12 +285,12 @@
             <div>
               <div class="platform-head">
                 <h3>Android 原生版</h3>
-                <span class="ver-badge" data-android-version>v0.20.0</span>
+                <span class="ver-badge" data-android-version>v0.21.0</span>
               </div>
               <ul class="check-list">
-                <li>基于 Kotlin 原生开发，支持桌面学习小组件、可选本地每日提醒与自定义词书导入</li>
+                <li>Kotlin 原生开发，支持 Anki <code>.apkg</code> 列映射导入、听写跟读与小组件直达</li>
                 <li>离线优先，<code>INTERNET</code> 仅在同意隐私并主动触发 WebDAV / BYOK AI 时直连</li>
-                <li>前往 <strong>vivo 应用商店</strong> 等官方安卓渠道搜索「<strong>词序学习</strong>」获取</li>
+                <li>前往 <strong>vivo / 酷安</strong> 搜索「<strong>词序学习</strong>」或通过 <a href="https://github.com/chihayarikki-ship-it/cixu-study/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> 免费直链下载</li>
               </ul>
             </div>
             <div class="platform-foot">
@@ -297,8 +319,8 @@
           </article>
           <article class="note-card">
             <div class="note-meta">2026-12 · 跨端一致与自动化质检</div>
-            <h3>用 18 道自动化门禁守护双端体验</h3>
-            <p>项目建立了覆盖词库完整性（31,990 条零空值）、对比度、点击热区、隐私闸门、M1–M3 双端能力对齐与跨端备份字段的 18 道自动化质检脚本，确保每一次发版都经得起推敲。</p>
+            <h3>用 19 道自动化门禁守护双端体验</h3>
+            <p>项目建立了覆盖词库完整性（31,990 条零空值）、744 道语法题（含 N1/C1）、原生 <code>.apkg</code> 导入、深浅色 Token、隐私闸门与官网 SEO 的 19 道自动化质检脚本，确保每一次发版都经得起推敲。</p>
           </article>
         </div>
       </div>
